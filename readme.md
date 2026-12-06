@@ -1,126 +1,138 @@
-# Container-Scaling-System
+# Container Scaling System
 
 ## Project Overview
-This project is a local prototype of an AWS ECS-style container orchestration platform. It uses the Docker SDK for Python to manage containers and several FastAPI/Streamlit services for load balancing, autoscaling, monitoring, and container health.
+
+This project is a local prototype of an AWS ECS-style container orchestration platform. It uses the Docker SDK for Python to manage containers and several FastAPI and Streamlit services for load balancing, autoscaling, monitoring, and container health management.
+
+The system demonstrates core container orchestration concepts, including dynamic horizontal scaling, container lifecycle management, health checks, request monitoring, and centralized event logging.
+
+## System Architecture
 
 ```text
-Incoming requests
-       |
-       v
-FastAPI “load balancer” (:3000)
-       |
-       +-- every 10 seconds --> request counter
-       |                              |
-       |                              v
-       |                         autoscaler
-       |                              |
-       |                              v
-Docker Engine -----------------> container lifecycle
-       |
-       +-- app_1 -> random host port -> FastAPI app (:8000)
-       +-- app_2 -> random host port -> FastAPI app (:8000)
-       +-- app_N -> random host port -> FastAPI app (:8000)
-       |
-       v
-Streamlit dashboards and logs
+                    Incoming Requests
+                           |
+                           v
+                 FastAPI Load Balancer
+                       (:3000)
+                           |
+              +------------+------------+
+              |                         |
+              v                         v
+       Request Counter              Round-Robin
+       (10-second windows)           Selection
+              |
+              v
+          Autoscaler
+              |
+              v
+        Docker Engine
+              |
+       Container Lifecycle
+              |
+       +------+------+------+
+       |             |      |
+       v             v      v
+     app_1         app_2   app_N
+       |             |      |
+       v             v      v
+   Random Host Ports -> FastAPI Apps
+                         (:8000)
 
-Main Components
-loadbalancer.py
+              |
+              v
+     Streamlit Dashboards
+          and Logs
+```
 
-    FastAPI service running on port 3000.
+## Main Components
 
-    Counts HTTP requests in 10-second windows.
+### 1. `loadbalancer.py`
 
-    Implements a basic in-memory round-robin container selector.
+- FastAPI service running on port `3000`.
+- Counts incoming HTTP requests in 10-second windows.
+- Implements a basic in-memory round-robin container selector.
+- Exposes the following endpoints:
+  - `/` - Root endpoint.
+  - `/request-count` - Returns the current request count.
+- Currently implements container selection but does not proxy requests to the selected application container.
 
-    Exposes / and /request-count.
+### 2. `autoscaler.py`
 
-    Does not currently proxy requests to the selected application container.
+- Calculates the desired container count using the following formula:
 
-autoscaler.py
+  ```python
+  desired_containers = max(1, ceil(request_count / 10))
+  ```
 
-    Calculates desired container count as ceil(request_count / 10), with a minimum of one container.
+- Maintains a minimum of one running container.
+- Rebuilds the entire container set during each scaling cycle.
+- Removes existing containers and recreates `app_1`, `app_2`, etc.
 
-    Rebuilds the entire container set on every scaling cycle.
+### 3. `container.py`
 
-    Removes existing containers and recreates app_1, app_2, etc.
+Handles Docker SDK integration and container lifecycle management.
 
-container.py
+Features include:
 
-    Docker SDK integration.
+- Builds and starts containers from the Dockerfile.
+- Applies resource limits:
+  - Memory limit: 300 MB.
+  - CPU allocation: 0.5 CPU.
+- Maps random host ports to container port `8000`.
+- Performs HTTP `/health` probes with a TCP fallback.
+- Replaces containers after three consecutive failed health probes.
+- Supports listing and deleting containers.
 
-    Builds and starts containers from Dockerfile.
+### 4. `monitor.py`
 
-    Applies:
+Streamlit-based monitoring dashboard.
 
-        300 MB memory limit
+- Displays live request counts and container totals.
+- Shows container health and state.
+- Displays recent system events.
+- Refreshes metrics every 0.5–2 seconds.
 
-        0.5 CPU allocation
+### 5. `center.py`
 
-        Random host ports mapped to container port 8000
+Container management interface.
 
-    Performs HTTP /health probes with a TCP fallback.
+- Provides a **Delete All Containers** button.
+- Attempts to embed the application preview.
+- Displays Docker container metadata in JSON format.
 
-    Replaces containers after three consecutive failed probes.
+### 6. `systemlogs.py`
 
-    Supports listing and deleting containers.
+- Writes timestamped events to `system-events.log`.
+- Provides recent log entries for the monitoring dashboard.
+- Centralizes system event logging.
 
-monitor.py
+### 7. `requestsmanager.py`
 
-    Streamlit monitoring dashboard.
+- Connects request-window totals to the autoscaler.
+- Coordinates request-count information with scaling decisions.
 
-    Shows live request counts and container totals.
+### 8. `app.py`
 
-    Displays container health and state.
+Example FastAPI workload deployed inside application containers.
 
-    Displays recent system events.
+Exposes the following endpoints:
 
-    Refreshes metrics every 0.5–2 seconds.
+- `/` - Reports that the service is running.
+- `/process` - Converts input text to uppercase and returns the processed text length.
 
-center.py
+## ECS-Like Features Implemented
 
-    Container management UI.
+| Feature | Description |
+|---|---|
+| Container lifecycle management | Container creation and deletion |
+| Horizontal autoscaling | Dynamically adjusts the number of containers |
+| Resource management | Configures container memory and CPU limits |
+| Dynamic port mapping | Maps random host ports to container ports |
+| Load balancing | Basic round-robin target selection |
+| Health monitoring | Periodically probes container health |
+| Self-healing | Replaces unhealthy containers |
+| Request monitoring | Tracks incoming request counts |
+| Centralized logging | Records timestamped system events |
+| Monitoring dashboard | Streamlit-based operator interface |
+| Image deployment | Builds and deploys Docker images |
 
-    Provides a “Delete all containers” button.
-
-    Attempts to embed the application preview.
-
-    Shows Docker container metadata as JSON.
-
-systemlogs.py
-
-    Writes timestamped events to system-events.log.
-
-    Provides the recent log entries used by the monitoring dashboard.
-
-requestsmanager.py
-
-    Connects request-window totals to the autoscaler.
-
-app.py
-
-    Example FastAPI workload.
-
-    / reports that the service is running.
-
-    /process uppercases text and returns the processed length.
-
-ECS-like Features Already Implemented
-
-    Container task creation and deletion
-
-    Dynamic horizontal scaling
-
-    Container naming and resource limits
-
-    Basic round-robin target selection
-
-    Health probing and unhealthy container replacement
-
-    Request-count monitoring
-
-    Centralized event logging
-
-    Streamlit operator dashboard
-
-    Docker image build and deployment
