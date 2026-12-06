@@ -2855,3 +2855,28 @@
 2026-12-06 17:41:30 | INFO | Container removed: app_1 (ID d6864b574bec)
 2026-12-06 17:41:30 | INFO | Container created: app_1 (ID 6780cd90f0b0)
 2026-12-06 17:41:30 | INFO | Autoscaling completed: 1 active containers
+2026-12-06 17:41:40 | INFO | Request window closed: 0 requests in 10 seconds ({})
+2026-12-06 17:41:40 | INFO | Autoscaling triggered by 0 requests in the last 10 seconds: recreating, 1 -> 1 containers.
+2026-12-06 17:41:40 | INFO | Container removed: app_1 (ID 6780cd90f0b0)
+2026-12-06 17:41:40 | INFO | Container created: app_1 (ID fc9d5118b85a)
+2026-12-06 17:41:40 | INFO | Autoscaling completed: 1 active containers
+2026-12-06 17:41:50 | INFO | Request window closed: 0 requests in 10 seconds ({})
+2026-12-06 17:41:50 | INFO | Autoscaling triggered by 0 requests in the last 10 seconds: recreating, 1 -> 1 containers.
+2026-12-06 17:41:51 | INFO | Container removed: app_1 (ID fc9d5118b85a)
+2026-12-06 17:41:51 | INFO | Container created: app_1 (ID a64ba42c6004)
+2026-12-06 17:41:51 | INFO | Autoscaling completed: 1 active containers
+2026-12-06 17:42:01 | INFO | Request window closed: 0 requests in 10 seconds ({})
+2026-12-06 17:42:01 | INFO | Autoscaling triggered by 0 requests in the last 10 seconds: recreating, 1 -> 1 containers.
+2026-12-06 17:42:01 | INFO | Container removed: app_1 (ID a64ba42c6004)
+2026-12-06 17:42:01 | INFO | Container created: app_1 (ID 01518e9ea756)
+2026-12-06 17:42:01 | INFO | Autoscaling completed: 1 active containers
+2026-12-06 17:42:11 | INFO | Request window closed: 0 requests in 10 seconds ({})
+2026-12-06 17:42:11 | INFO | Autoscaling triggered by 0 requests in the last 10 seconds: recreating, 1 -> 1 containers.
+2026-12-06 17:42:12 | INFO | Container removed: app_1 (ID 01518e9ea756)
+2026-12-06 17:42:12 | INFO | Container created: app_1 (ID 14ab6d4591da)
+2026-12-06 17:42:12 | INFO | Autoscaling completed: 1 active containers
+2026-12-06 17:42:22 | INFO | Request window closed: 0 requests in 10 seconds ({})
+2026-12-06 17:42:22 | INFO | Autoscaling triggered by 0 requests in the last 10 seconds: recreating, 1 -> 1 containers.
+2026-12-06 17:42:22 | INFO | Container removed: app_1 (ID 14ab6d4591da)
+2026-12-06 17:42:23 | INFO | Container created: app_1 (ID 4e3a4781abda)
+2026-12-06 17:42:23 | INFO | Autoscaling completed: 1 active containers
