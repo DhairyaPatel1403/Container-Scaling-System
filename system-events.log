@@ -2809,3 +2809,49 @@
 2026-12-06 17:39:55 | INFO | Container removed: app_1 (ID 2b3028d6ff0e)
 2026-12-06 17:39:56 | INFO | Container created: app_1 (ID 22c622b32493)
 2026-12-06 17:39:56 | INFO | Autoscaling completed: 1 active containers
+2026-12-06 17:40:06 | INFO | Request window closed: 0 requests in 10 seconds ({})
+2026-12-06 17:40:06 | INFO | Autoscaling triggered by 0 requests in the last 10 seconds: recreating, 1 -> 1 containers.
+2026-12-06 17:40:06 | INFO | Container removed: app_1 (ID 22c622b32493)
+2026-12-06 17:40:06 | INFO | Container created: app_1 (ID a932c6f1fd53)
+2026-12-06 17:40:06 | INFO | Autoscaling completed: 1 active containers
+2026-12-06 17:40:16 | INFO | Request window closed: 0 requests in 10 seconds ({})
+2026-12-06 17:40:16 | INFO | Autoscaling triggered by 0 requests in the last 10 seconds: recreating, 1 -> 1 containers.
+2026-12-06 17:40:16 | WARNING | Container health is removing: app_1 (ID a932c6f1fd53, status removing)
+2026-12-06 17:40:16 | INFO | Container removed: app_1 (ID a932c6f1fd53)
+2026-12-06 17:40:17 | INFO | Container created: app_1 (ID def183e7f469)
+2026-12-06 17:40:17 | INFO | Autoscaling completed: 1 active containers
+2026-12-06 17:40:27 | INFO | Request window closed: 0 requests in 10 seconds ({})
+2026-12-06 17:40:27 | INFO | Autoscaling triggered by 0 requests in the last 10 seconds: recreating, 1 -> 1 containers.
+2026-12-06 17:40:27 | INFO | Container removed: app_1 (ID def183e7f469)
+2026-12-06 17:40:27 | INFO | Container created: app_1 (ID a3c1a1fea2ff)
+2026-12-06 17:40:27 | INFO | Autoscaling completed: 1 active containers
+2026-12-06 17:40:37 | INFO | Request window closed: 0 requests in 10 seconds ({})
+2026-12-06 17:40:37 | INFO | Autoscaling triggered by 0 requests in the last 10 seconds: recreating, 1 -> 1 containers.
+2026-12-06 17:40:37 | INFO | Container removed: app_1 (ID a3c1a1fea2ff)
+2026-12-06 17:40:37 | INFO | Container created: app_1 (ID 40d4910d69e5)
+2026-12-06 17:40:37 | INFO | Autoscaling completed: 1 active containers
+2026-12-06 17:40:47 | INFO | Request window closed: 0 requests in 10 seconds ({})
+2026-12-06 17:40:47 | INFO | Autoscaling triggered by 0 requests in the last 10 seconds: recreating, 1 -> 1 containers.
+2026-12-06 17:40:48 | INFO | Container removed: app_1 (ID 40d4910d69e5)
+2026-12-06 17:40:48 | INFO | Container created: app_1 (ID 30f1c9a7fb89)
+2026-12-06 17:40:48 | INFO | Autoscaling completed: 1 active containers
+2026-12-06 17:40:58 | INFO | Request window closed: 0 requests in 10 seconds ({})
+2026-12-06 17:40:58 | INFO | Autoscaling triggered by 0 requests in the last 10 seconds: recreating, 1 -> 1 containers.
+2026-12-06 17:40:58 | INFO | Container removed: app_1 (ID 30f1c9a7fb89)
+2026-12-06 17:40:58 | INFO | Container created: app_1 (ID 1d97b3c4167e)
+2026-12-06 17:40:58 | INFO | Autoscaling completed: 1 active containers
+2026-12-06 17:41:08 | INFO | Request window closed: 0 requests in 10 seconds ({})
+2026-12-06 17:41:08 | INFO | Autoscaling triggered by 0 requests in the last 10 seconds: recreating, 1 -> 1 containers.
+2026-12-06 17:41:09 | INFO | Container removed: app_1 (ID 1d97b3c4167e)
+2026-12-06 17:41:09 | INFO | Container created: app_1 (ID 5fd6fb08a337)
+2026-12-06 17:41:09 | INFO | Autoscaling completed: 1 active containers
+2026-12-06 17:41:19 | INFO | Request window closed: 0 requests in 10 seconds ({})
+2026-12-06 17:41:19 | INFO | Autoscaling triggered by 0 requests in the last 10 seconds: recreating, 1 -> 1 containers.
+2026-12-06 17:41:19 | INFO | Container removed: app_1 (ID 5fd6fb08a337)
+2026-12-06 17:41:20 | INFO | Container created: app_1 (ID d6864b574bec)
+2026-12-06 17:41:20 | INFO | Autoscaling completed: 1 active containers
+2026-12-06 17:41:30 | INFO | Request window closed: 0 requests in 10 seconds ({})
+2026-12-06 17:41:30 | INFO | Autoscaling triggered by 0 requests in the last 10 seconds: recreating, 1 -> 1 containers.
+2026-12-06 17:41:30 | INFO | Container removed: app_1 (ID d6864b574bec)
+2026-12-06 17:41:30 | INFO | Container created: app_1 (ID 6780cd90f0b0)
+2026-12-06 17:41:30 | INFO | Autoscaling completed: 1 active containers
