@@ -8,6 +8,8 @@ import docker
 from utilities.systemlogs import log_event
 
 client = docker.from_env()
+APP_IMAGE_TAG = "champ-api:1.0"
+APP_IMAGE_PATH = Path(__file__).resolve().parent.parent / "dummyapp"
 
 # Tracks consecutive failed probes per container ID in memory
 _failure_counts: dict[str, int] = {}
@@ -15,12 +17,29 @@ _health_states: dict[str, str] = {}
 UNHEALTHY_THRESHOLD = 3
 
 
-def create_container(cont_name: str = "dummy"):
-    dummyapp_path = Path(__file__).resolve().parent.parent / "dummyapp"
+def build_app_image():
     image, build_logs = client.images.build(
-        path=str(dummyapp_path),
-        tag="champ-api:1.0",
+        path=str(APP_IMAGE_PATH),
+        dockerfile="Dockerfile",
+        tag=APP_IMAGE_TAG,
     )
+    log_event(f"Application image built: {APP_IMAGE_TAG} (ID {image.id[:12]})")
+    return image
+
+
+def remove_app_image():
+    try:
+        client.images.remove(image=APP_IMAGE_TAG, force=True)
+    except docker.errors.ImageNotFound:
+        return
+    log_event(f"Application image removed: {APP_IMAGE_TAG}")
+
+
+def create_container(cont_name: str = "dummy"):
+    try:
+        image = client.images.get(APP_IMAGE_TAG)
+    except docker.errors.ImageNotFound:
+        image = build_app_image()
 
     container = client.containers.run(
         image=image,

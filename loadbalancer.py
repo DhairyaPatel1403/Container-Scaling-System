@@ -120,9 +120,25 @@ def index():
             host_port = bindings[0].get("HostPort")
             break
 
+    response_data = None
+    response_error = None
+
+    if host_port:
+        try:
+            with urlopen(f"http://127.0.0.1:{host_port}/", timeout=5) as response:
+                raw_response = response.read().decode("utf-8")
+                try:
+                    response_data = json.loads(raw_response)
+                except json.JSONDecodeError:
+                    response_data = raw_response
+        except Exception as exc:
+            response_error = str(exc)
+
     return {
         "name": container.name,
         "host_port": host_port,
+        "response": response_data,
+        "response_error": response_error,
     }
 
 

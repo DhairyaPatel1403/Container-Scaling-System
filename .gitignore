@@ -1,3 +1,4 @@
 system-events.log
 __pycache__/
 *.pyc
+.venv/

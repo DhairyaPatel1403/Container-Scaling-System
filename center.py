@@ -1,13 +1,31 @@
 
+import atexit
+
 import streamlit as st
 import streamlit.components.v1 as components
 
-from containercmds.container import containers_list
+from containercmds.container import (
+    build_app_image,
+    containers_list,
+    create_container,
+    remove_app_image,
+)
 from autoscaler import remove_all_containers, get_container_count
 from loadbalancer import get_request_count
 
 
 st.set_page_config(page_title="Container Manager", layout="centered")
+
+
+@st.cache_resource
+def _initialize_app_image():
+    image = build_app_image()
+    atexit.register(remove_app_image)
+    return image
+
+
+_initialize_app_image()
+
 st.title("Container Manager")
 
 if "app_container_count" not in st.session_state:
@@ -25,6 +43,21 @@ if st.button("Delete all containers", type="secondary"):
 
     except Exception as exc:
         st.error(f"Could not delete containers: {exc}")
+
+
+if st.button("Rebuild image and restart containers", type="primary"):
+    try:
+        container_count = max(get_container_count(), 1)
+        build_app_image()
+        remove_all_containers()
+
+        for index in range(1, container_count + 1):
+            create_container(f"app_{index}")
+
+        st.session_state.app_container_count = container_count
+        st.success(f"Image rebuilt and {container_count} container(s) restarted.")
+    except Exception as exc:
+        st.error(f"Could not rebuild the image and restart containers: {exc}")
 
 
 # App preview
